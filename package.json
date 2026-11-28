@@ -1,0 +1,33 @@
+{
+  "name": "taskgraph",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --parallel dev:api dev:web",
+    "dev:api": "bun --watch src/main.ts",
+    "dev:web": "bunx --bun vite",
+    "build": "bunx --bun vite build",
+    "start": "bun run src/main.ts",
+    "test": "bun test tests/",
+    "db:backup": "bun run scripts/db_backup.ts",
+    "db:restore": "bun run scripts/db_restore.ts"
+  },
+  "dependencies": {
+    "@graphql-tools/schema": "^11.0.10",
+    "graphql": "^16.10.0",
+    "graphql-yoga": "^5.13.4",
+    "lucide-react": "^0.487.0",
+    "marked": "^15.0.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
