@@ -41,6 +41,26 @@ bun run db:backup [output-path.sql]
 bun run db:restore <path-to-backup.sql>
 ```
 
+### macOS Menu Bar App (`TaskGraph.app`, Click-to-Start)
+If you want a clickable Desktop app and a macOS top menu bar indicator (no login autostart) to start, monitor, and stop the server from anywhere:
+
+1. **Configure `.env`**:
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` if you need custom PostgreSQL credentials (`DATABASE_URL` or `PGUSER`/`PGPASSWORD`) or a custom `PORT`. Optionally set `TASKGRAPH_PROJECT_DIR` and `TASKGRAPH_BUN_PATH` (otherwise `build_app.sh` automatically detects your cloned repo path and `bun` binary).
+2. **Build the frontend and macOS app**:
+   ```bash
+   bun install
+   bun run build
+   bun run macos:app
+   ```
+   This compiles `macos/TaskGraphMenu.swift` and installs `~/Desktop/TaskGraph.app` (you can also pass a custom destination path: `bash macos/build_app.sh /Applications/TaskGraph.app`).
+3. **Run & Control**:
+   - Double-click **`TaskGraph.app`** on your Desktop to start the server (`bun run start`) and show **`TaskGraph: Running`** in your macOS top menu bar.
+   - Click the top bar icon anytime to **Stop Server**, **Restart Server**, **Start Server**, **Open Web UI**, **Open GraphiQL Explorer**, or **View Error Log**.
+   - Choosing **Quit TaskGraph** from the top bar cleanly stops the server process.
+
 ---
 
 ## Endpoints
@@ -90,6 +110,7 @@ bun run db:restore <path-to-backup.sql>
 - [x] **Issue Detail Drawer** with Markdown description edit/preview, interactive acceptance criteria checklist, `blockedBy` dependency editor, target files, verification notes, commit SHA, and `USER`/`AGENT` comments
 - [x] Keyboard shortcuts (`/` search, `1`/`2`/`3` view switch, `n` new issue, `Esc` close modals/drawer)
 - [x] `bun test` integration suite covering `planProject`, dependency-aware `nextReadyIssue`/`claimNextIssue`, `completeIssue`, and JSON export → wipe → import round-trip
+- [x] Portable macOS Menu Bar app (`TaskGraph.app` via `bun run macos:app`) reading `.env` / build-time repo path & `PORT` for click-to-start and top-bar stop/restart control
 
 ---
 

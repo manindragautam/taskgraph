@@ -11,7 +11,8 @@
     "start": "bun run src/main.ts",
     "test": "bun test tests/",
     "db:backup": "bun run scripts/db_backup.ts",
-    "db:restore": "bun run scripts/db_restore.ts"
+    "db:restore": "bun run scripts/db_restore.ts",
+    "macos:app": "bash macos/build_app.sh"
   },
   "dependencies": {
     "@graphql-tools/schema": "^11.0.10",
